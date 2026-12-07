@@ -1,5 +1,7 @@
 # Mawid | موعد — appointment prototype
 
+**Live demo:** <https://abderrahimebenmessahel.github.io/mawid-prototype/>
+
 An interactive, presentation-ready prototype of a branch appointment system for an
 Algerian public bank. **It is a demo, not a product.** Every branch, customer,
 number and chart in it is invented. There is no bank integration of any kind.
@@ -82,6 +84,7 @@ The floating **Demo** pill (bottom corner) is the presenter remote.
 `screens/dark/`.
 
 ```
+screens/live-site-360.png    capture of the deployed site
 screens/360/{ar,fr}/…png     phone viewport
 screens/1280/{ar,fr}/…png    desktop viewport
 screens/report.json          console errors, overflow and raw-key checks
