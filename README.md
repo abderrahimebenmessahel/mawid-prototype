@@ -181,8 +181,10 @@ always produce the same availability.
 ## Accessibility
 
 - Arabic-first RTL; French LTR; `lang` and `dir` update without reload.
-- Body text never below 16px (20px in simple mode); 48px minimum targets
-  (64px in simple mode).
+- Body copy is 16px minimum (20px in simple mode); micro-labels such as tab
+  captions, timestamps and admin annotations are 12–14px.
+- Primary controls are at least 48px (64px in simple mode); the dense admin
+  timeline blocks are data marks rather than primary controls.
 - Visible focus rings on every control; skip link; keyboard-operable tabs,
   dialogs, slots and keypads.
 - `aria-live` for toasts, queue updates and form errors; `aria-current`/`aria-pressed`
@@ -224,6 +226,8 @@ demo booking string, not a bank system.
 - Screenshots exclude the floating presenter pill and any toast that has already
   dismissed itself.
 - The kiosk does not print; the IVR does not dial; SMS does not send.
+- Admin timeline blocks represent 20-minute slices, so at narrow widths they are
+  smaller than a touch target; the same booking is listed in the table below.
 - Dates follow the visitor's real clock. A sample holiday is placed a few days
   ahead at runtime so the closure rule is always demonstrable; Ramadan 2027 is
   outside the normal 30-day picker, hence the preview switch.
