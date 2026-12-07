@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Mawid design tokens
+   One source of truth for colour, type, spacing, radius, elevation, motion.
+   Direction: "the counter ticket, elevated" — warm paper, deep pine-teal,
+   burnished brass reserved for priority, tabular digits for queue numbers.
+   ========================================================================== */
+
+/* --- Fonts (vendored, no network) ---------------------------------------- */
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/cairo-arabic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+08E3-08FF, U+200C-200E,
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/cairo-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-ext.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F;
+}
+
+/* --- Light theme ---------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --bg: #f5f3ec;
+  --bg-deep: #eeece2;
+  --surface: #fffdf8;
+  --surface-2: #efede4;
+  --surface-3: #e5e2d6;
+  --surface-inset: #faf8f1;
+
+  /* text */
+  --ink: #0e1f1b;
+  --ink-soft: #33443f;
+  --muted: #52635d;
+  --muted-2: #6b7a75;
+  --on-dark: #f4f8f5;
+
+  /* brand */
+  --brand: #0b5a4e;
+  --brand-strong: #07443a;
+  --brand-solid: #0b5a4e;
+  --on-brand-solid: #ffffff;
+  --brand-tint: #e2efe9;
+  --brand-tint-2: #cfe4db;
+  --brand-line: #b7d3c8;
+
+  /* brass / priority */
+  --accent: #a96b2f;
+  --accent-ink: #784718;
+  --accent-tint: #f7ecdd;
+  --accent-line: #e3c9a6;
+
+  /* status */
+  --ok: #166b45;
+  --ok-tint: #e2f1e8;
+  --warn: #8a4c0d;
+  --warn-tint: #faeddd;
+  --danger: #9c2f28;
+  --danger-tint: #f8e6e4;
+
+  /* lines + focus */
+  --line: rgba(14, 31, 27, 0.12);
+  --line-strong: rgba(14, 31, 27, 0.22);
+  --focus: #17795f;
+  --focus-halo: rgba(23, 121, 95, 0.28);
+
+  /* elevation */
+  --shadow-1: 0 1px 2px rgba(14, 31, 27, 0.06), 0 1px 1px rgba(14, 31, 27, 0.04);
+  --shadow-2: 0 6px 16px -6px rgba(14, 31, 27, 0.18), 0 2px 4px rgba(14, 31, 27, 0.05);
+  --shadow-3: 0 28px 56px -18px rgba(14, 31, 27, 0.28), 0 4px 12px rgba(14, 31, 27, 0.08);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* type */
+  --font-ar: "Cairo", "Tajawal", "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-latin: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+
+  --fs-2xs: 0.75rem;   /* 12 — tabular labels only, never body copy */
+  --fs-xs: 0.8125rem;  /* 13 — eyebrow / overline */
+  --fs-sm: 0.875rem;   /* 14 — meta, captions */
+  --fs-base: 1rem;     /* 16 — body floor */
+  --fs-lead: 1.0625rem;/* 17 */
+  --fs-lg: 1.125rem;   /* 18 */
+  --fs-h3: 1.25rem;    /* 20 */
+  --fs-h2: 1.5rem;     /* 24 */
+  --fs-h1: 1.875rem;   /* 30 */
+  --fs-display: 2.375rem; /* 38 */
+
+  --lh-tight: 1.2;
+  --lh-snug: 1.35;
+  --lh-body: 1.55;
+
+  /* spacing — 8px grid with 4px half step */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+
+  /* radius */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* layout */
+  --shell: 480px;
+  --page: 1180px;
+  --tap: 48px;
+  --header-h: 64px;
+  --tabbar-h: 68px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-1: 140ms;
+  --dur-2: 200ms;
+  --dur-3: 260ms;
+}
+
+/* --- Dark theme ----------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #081310;
+    --bg-deep: #050d0b;
+    --surface: #0f1e19;
+    --surface-2: #142721;
+    --surface-3: #1b312a;
+    --surface-inset: #0b1814;
+
+    --ink: #eaf2ee;
+    --ink-soft: #cfded8;
+    --muted: #a9bbb5;
+    --muted-2: #8fa39c;
+    --on-dark: #f4f8f5;
+
+    --brand: #8fe0cb;
+    --brand-strong: #b6efdf;
+    --brand-solid: #79d6c0;
+    --on-brand-solid: #062420;
+    --brand-tint: #13352d;
+    --brand-tint-2: #1a4439;
+    --brand-line: #2a5a4e;
+
+    --accent: #e0a45f;
+    --accent-ink: #f2c894;
+    --accent-tint: #352716;
+    --accent-line: #5c452a;
+
+    --ok: #7fdaa9;
+    --ok-tint: #10301f;
+    --warn: #f0b878;
+    --warn-tint: #33240f;
+    --danger: #f39a93;
+    --danger-tint: #371a18;
+
+    --line: rgba(234, 242, 238, 0.14);
+    --line-strong: rgba(234, 242, 238, 0.26);
+    --focus: #8fe0cb;
+    --focus-halo: rgba(143, 224, 203, 0.3);
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 8px 20px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-3: 0 28px 60px -20px rgba(0, 0, 0, 0.7), 0 6px 16px rgba(0, 0, 0, 0.4);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #081310;
+  --bg-deep: #050d0b;
+  --surface: #0f1e19;
+  --surface-2: #142721;
+  --surface-3: #1b312a;
+  --surface-inset: #0b1814;
+
+  --ink: #eaf2ee;
+  --ink-soft: #cfded8;
+  --muted: #a9bbb5;
+  --muted-2: #8fa39c;
+  --on-dark: #f4f8f5;
+
+  --brand: #8fe0cb;
+  --brand-strong: #b6efdf;
+  --brand-solid: #79d6c0;
+  --on-brand-solid: #062420;
+  --brand-tint: #13352d;
+  --brand-tint-2: #1a4439;
+  --brand-line: #2a5a4e;
+
+  --accent: #e0a45f;
+  --accent-ink: #f2c894;
+  --accent-tint: #352716;
+  --accent-line: #5c452a;
+
+  --ok: #7fdaa9;
+  --ok-tint: #10301f;
+  --warn: #f0b878;
+  --warn-tint: #33240f;
+  --danger: #f39a93;
+  --danger-tint: #371a18;
+
+  --line: rgba(234, 242, 238, 0.14);
+  --line-strong: rgba(234, 242, 238, 0.26);
+  --focus: #8fe0cb;
+  --focus-halo: rgba(143, 224, 203, 0.3);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 20px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 28px 60px -20px rgba(0, 0, 0, 0.7), 0 6px 16px rgba(0, 0, 0, 0.4);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* --- Simple mode (seniors): bigger type, stronger lines, larger targets --- */
+:root.simple {
+  --fs-sm: 1rem;
+  --fs-base: 1.25rem;   /* 20px floor */
+  --fs-lead: 1.3125rem; /* 21 */
+  --fs-lg: 1.375rem;    /* 22 */
+  --fs-h3: 1.5rem;      /* 24 */
+  --fs-h2: 1.875rem;    /* 30 */
+  --fs-h1: 2.25rem;     /* 36 */
+  --lh-body: 1.65;
+  --tap: 64px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --line: rgba(14, 31, 27, 0.24);
+  --line-strong: rgba(14, 31, 27, 0.42);
+}
+:root.simple[data-theme="dark"] {
+  --line: rgba(234, 242, 238, 0.28);
+  --line-strong: rgba(234, 242, 238, 0.5);
+}
+@media (prefers-color-scheme: dark) {
+  :root.simple:not([data-theme="light"]) {
+    --line: rgba(234, 242, 238, 0.28);
+    --line-strong: rgba(234, 242, 238, 0.5);
+  }
+}
+
+/* --- Density / motion preferences ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}

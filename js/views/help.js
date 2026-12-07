@@ -1,0 +1,17 @@
+/* Placeholder — replaced during the build. */
+(function (Mawid) {
+  "use strict";
+  Mawid.views = Mawid.views || {};
+
+  Mawid.views.help = {
+    render: function (root) {
+      root.appendChild(
+        Mawid.ui.empty({
+          icon: "info",
+          title: Mawid.i18n.t("nav.help"),
+          body: "Placeholder screen",
+        })
+      );
+    },
+  };
+})(window.Mawid);
