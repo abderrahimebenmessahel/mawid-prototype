@@ -364,6 +364,8 @@
       noResultsBody: "جرّب ولاية أخرى.",
       routes: "الاتجاهات",
       routesHint: "يُفتح في تطبيق الخرائط على هاتفك.",
+      bookHere: "احجز هنا",
+      viewOnMap: "اعرض على الخريطة",
     },
     help: {
       title: "مساعدة",
@@ -381,6 +383,8 @@
       a5: "نعم، فعّل خيار «الحجز لشخص آخر» وأدخل اسمه.",
       contactTitle: "قنوات أخرى",
       callCenter: "مركز الاتصال",
+      email: "البريد الإلكتروني",
+      emailValue: "contact@mawid.dz",
       callCenterHours: "الأحد إلى الخميس، 08:00 – 16:00",
       otherWays: "طرق أخرى للحجز",
       otherWaysBody: "جرّب الهاتف أو الرسائل القصيرة أو آلة الوكالة.",
@@ -588,6 +592,23 @@
       people: "{n} شخص",
       openSettings: "تعديل الإعدادات",
       closeSettings: "إغلاق الإعدادات",
+      legendBooked: "محجوز",
+      legendPriority: "أولوية",
+      legendNow: "الآن",
+      walkInCustomer: "زائر بدون موعد",
+      outsideHours: "خارج ساعات العمل",
+      countersHint: "عدد الشبابيك المعروض.",
+      durationHint: "المدة الافتراضية لكل خدمة.",
+      slotHint: "الفاصل بين بدايات المواعيد.",
+      hoursHint: "من الأحد إلى الخميس.",
+      settingsApplied: "تطبيق تجريبي فقط — لا يؤثر على حجز العملاء.",
+      blockHint: "اضغط على موعد لعرض تفاصيله.",
+      tableEmpty: "لا توجد حجوزات اليوم.",
+      nowOutside: "الآن خارج ساعات العمل",
+      capacity: "السعة التقديرية",
+      perDay: "موعد/يوم",
+      ofCounters: "شبّاك",
+      statusLabel: "الحالة",
     },
     demo: {
       title: "وضع العرض",
@@ -757,7 +778,7 @@
     },
     nav: {
       home: "Accueil",
-      appointments: "Mes rendez-vous",
+      appointments: "Rendez-vous",
       branches: "Agences",
       help: "Aide",
       label: "Navigation principale",
@@ -1057,6 +1078,8 @@
       noResultsBody: "Essayez une autre wilaya.",
       routes: "Itinéraire",
       routesHint: "S'ouvre dans l'application de cartes du téléphone.",
+      bookHere: "Réserver ici",
+      viewOnMap: "Voir sur la carte",
     },
     help: {
       title: "Aide",
@@ -1074,6 +1097,8 @@
       a5: "Oui, activez « Réserver pour quelqu'un d'autre » et indiquez son nom.",
       contactTitle: "Autres canaux",
       callCenter: "Centre d'appel",
+      email: "E-mail",
+      emailValue: "contact@mawid.dz",
       callCenterHours: "Du dimanche au jeudi, 08:00 – 16:00",
       otherWays: "Autres façons de réserver",
       otherWaysBody: "Essayez le téléphone, le SMS ou la borne en agence.",
@@ -1100,7 +1125,7 @@
       readAloud: "Écouter les instructions",
       stopReading: "Arrêter la lecture",
       callNow: "Appeler maintenant",
-      confirm: "Confirmer le rendez-vous",
+      confirm: "Confirmer",
       doneTitle: "Votre rendez-vous est pris",
       doneBody: "Nous vous avons envoyé un SMS avec tous les détails.",
       backHome: "Retour à l'accueil",
@@ -1257,9 +1282,9 @@
       hoursLabel: "Horaires d'ouverture",
       openLabel: "Ouverture",
       closeLabel: "Fermeture",
-      save: "Enregistrer les réglages",
+      save: "Enregistrer",
       saved: "Réglages enregistrés pour cette démo",
-      reset: "Rétablir les valeurs",
+      reset: "Rétablir",
       tableTitle: "Rendez-vous du jour",
       colTime: "Heure",
       colCustomer: "Client",
@@ -1281,6 +1306,23 @@
       people: "{n} personnes",
       openSettings: "Modifier les réglages",
       closeSettings: "Fermer les réglages",
+      legendBooked: "Réservé",
+      legendPriority: "Prioritaire",
+      legendNow: "Maintenant",
+      walkInCustomer: "Visiteur sans rendez-vous",
+      outsideHours: "Hors horaires",
+      countersHint: "Nombre de guichets affichés.",
+      durationHint: "Durée par défaut d'un rendez-vous.",
+      slotHint: "Intervalle entre deux créneaux.",
+      hoursHint: "Du dimanche au jeudi.",
+      settingsApplied: "Démo uniquement — sans effet sur les réservations client.",
+      blockHint: "Touchez un rendez-vous pour voir le détail.",
+      tableEmpty: "Aucun rendez-vous aujourd'hui.",
+      nowOutside: "Hors horaires actuellement",
+      capacity: "Capacité estimée",
+      perDay: "rendez-vous/jour",
+      ofCounters: "guichets",
+      statusLabel: "Statut",
     },
     demo: {
       title: "Mode démo",
@@ -1427,6 +1469,10 @@
     document.title = t("meta.title");
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", t("meta.description"));
+    const skip = document.getElementById("skip-link");
+    if (skip) skip.textContent = t("common.skip");
+    const tabs = document.getElementById("tabbar");
+    if (tabs) tabs.setAttribute("aria-label", t("nav.label"));
     try {
       localStorage.setItem(STORAGE_KEY, current);
     } catch (error) {

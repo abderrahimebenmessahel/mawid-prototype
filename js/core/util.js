@@ -112,8 +112,24 @@
     return lang === "fr" ? "fr-DZ" : "ar-DZ-u-nu-latn";
   }
 
+  /* Explicit Arabic names: ICU spells الاثنين with a hamza, which is wrong. */
+  const AR_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  const AR_MONTHS = [
+    "جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان",
+    "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر",
+  ];
+
   function formatDate(iso, lang, options) {
-    return new Intl.DateTimeFormat(locale(lang), options).format(fromISO(iso));
+    const date = fromISO(iso);
+    if (lang === "fr") return new Intl.DateTimeFormat(locale(lang), options).format(date);
+    if (options && options.month && !options.weekday) {
+      return AR_MONTHS[date.getMonth()];
+    }
+    if (options && options.weekday && options.day && options.month) {
+      return AR_DAYS[date.getDay()] + "، " + date.getDate() + " " + AR_MONTHS[date.getMonth()] +
+        (options.year ? " " + date.getFullYear() : "");
+    }
+    return new Intl.DateTimeFormat(locale(lang), options).format(date);
   }
 
   function longDate(iso, lang) {
@@ -125,10 +141,12 @@
   }
 
   function weekdayShort(iso, lang) {
+    if (lang !== "fr") return AR_DAYS[fromISO(iso).getDay()];
     return formatDate(iso, lang, { weekday: "short" });
   }
 
   function monthShort(iso, lang) {
+    if (lang !== "fr") return AR_MONTHS[fromISO(iso).getMonth()];
     return formatDate(iso, lang, { month: "short" });
   }
 

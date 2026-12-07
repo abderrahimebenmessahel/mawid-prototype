@@ -188,6 +188,15 @@
     return updateAppointment(id, { status: "cancelled" });
   }
 
+  /** Drop a draft booking that was never really shown to the customer. */
+  function removeAppointment(id) {
+    set({
+      appointments: get().appointments.filter(function (item) {
+        return item.id !== id;
+      }),
+    });
+  }
+
   function appointmentById(id) {
     return get().appointments.find(function (item) {
       return item.id === id;
@@ -224,6 +233,7 @@
     addAppointment,
     updateAppointment,
     cancelAppointment,
+    removeAppointment,
     appointmentById,
     upcoming,
     setDraft,
