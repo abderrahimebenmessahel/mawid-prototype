@@ -62,8 +62,10 @@
   --ink: #0e1f1b;
   --ink-soft: #33443f;
   --muted: #52635d;
-  --muted-2: #6b7a75;
+  --muted-2: #5f6e68; /* 4.8:1 on --bg — placeholders still read */
   --on-dark: #f4f8f5;
+  --knob: #fffdf8;
+  --knob-on: #ffffff;
 
   /* brand */
   --brand: #0b5a4e;
@@ -75,7 +77,7 @@
   --brand-line: #b7d3c8;
 
   /* brass / priority */
-  --accent: #a96b2f;
+  --accent: #a6662b; /* white on brass clears AA (4.6:1) */
   --accent-ink: #784718;
   --accent-tint: #f7ecdd;
   --accent-line: #e3c9a6;
@@ -88,11 +90,23 @@
   --danger: #9c2f28;
   --danger-tint: #f8e6e4;
 
+  /* text printed on solid status fills */
+  --on-accent: #ffffff;
+  --on-ok: #ffffff;
+  --on-warn: #ffffff;
+  --on-danger: #ffffff;
+
   /* lines + focus */
   --line: rgba(14, 31, 27, 0.12);
   --line-strong: rgba(14, 31, 27, 0.22);
+  --line-control: rgba(14, 31, 27, 0.5); /* 3.4:1 — form control boundary */
   --focus: #17795f;
   --focus-halo: rgba(23, 121, 95, 0.28);
+  --scrim: rgba(6, 20, 16, 0.42);
+
+  /* skeleton */
+  --skeleton-base: #efede4;
+  --skeleton-sheen: rgba(255, 253, 248, 0.85);
 
   /* elevation */
   --shadow-1: 0 1px 2px rgba(14, 31, 27, 0.06), 0 1px 1px rgba(14, 31, 27, 0.04);
@@ -107,7 +121,7 @@
 
   --fs-2xs: 0.75rem;   /* 12 — tabular labels only, never body copy */
   --fs-xs: 0.8125rem;  /* 13 — eyebrow / overline */
-  --fs-sm: 0.875rem;   /* 14 — meta, captions */
+  --fs-sm: 1rem;       /* 16 — secondary body copy, never below body floor */
   --fs-base: 1rem;     /* 16 — body floor */
   --fs-lead: 1.0625rem;/* 17 */
   --fs-lg: 1.125rem;   /* 18 */
@@ -136,13 +150,16 @@
   --r-sm: 10px;
   --r-md: 14px;
   --r-lg: 20px;
+  --r-2xl: 24px;
   --r-xl: 28px;
   --r-pill: 999px;
 
   /* layout */
   --shell: 480px;
+  --shell-wide: 720px;
   --page: 1180px;
   --tap: 48px;
+  --tap-sm: 44px; /* visual size for compact pills; hit area still reaches --tap */
   --header-h: 64px;
   --tabbar-h: 68px;
 
@@ -170,6 +187,8 @@
     --muted: #a9bbb5;
     --muted-2: #8fa39c;
     --on-dark: #f4f8f5;
+    --knob: #eaf2ee;
+    --knob-on: #062420;
 
     --brand: #8fe0cb;
     --brand-strong: #b6efdf;
@@ -191,10 +210,21 @@
     --danger: #f39a93;
     --danger-tint: #371a18;
 
+    /* dark status fills are light, so their text must be dark */
+    --on-accent: #2a1a0a;
+    --on-ok: #06231a;
+    --on-warn: #2a1a08;
+    --on-danger: #2e0f0d;
+
     --line: rgba(234, 242, 238, 0.14);
     --line-strong: rgba(234, 242, 238, 0.26);
+    --line-control: rgba(234, 242, 238, 0.4); /* 3.5:1 on --surface */
     --focus: #8fe0cb;
     --focus-halo: rgba(143, 224, 203, 0.3);
+    --scrim: rgba(0, 0, 0, 0.62);
+
+    --skeleton-base: #142721;
+    --skeleton-sheen: rgba(143, 224, 203, 0.16);
 
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-2: 0 8px 20px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -217,6 +247,8 @@
   --muted: #a9bbb5;
   --muted-2: #8fa39c;
   --on-dark: #f4f8f5;
+  --knob: #eaf2ee;
+  --knob-on: #062420;
 
   --brand: #8fe0cb;
   --brand-strong: #b6efdf;
@@ -238,10 +270,21 @@
   --danger: #f39a93;
   --danger-tint: #371a18;
 
+  /* dark status fills are light, so their text must be dark */
+  --on-accent: #2a1a0a;
+  --on-ok: #06231a;
+  --on-warn: #2a1a08;
+  --on-danger: #2e0f0d;
+
   --line: rgba(234, 242, 238, 0.14);
   --line-strong: rgba(234, 242, 238, 0.26);
+  --line-control: rgba(234, 242, 238, 0.4); /* 3.5:1 on --surface */
   --focus: #8fe0cb;
   --focus-halo: rgba(143, 224, 203, 0.3);
+  --scrim: rgba(0, 0, 0, 0.62);
+
+  --skeleton-base: #142721;
+  --skeleton-sheen: rgba(143, 224, 203, 0.16);
 
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-2: 0 8px 20px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -251,28 +294,44 @@
 
 /* --- Simple mode (seniors): bigger type, stronger lines, larger targets --- */
 :root.simple {
-  --fs-sm: 1rem;
+  --fs-2xs: 0.875rem;   /* 14 — even meta is readable */
+  --fs-xs: 1rem;        /* 16 */
+  --fs-sm: 1.0625rem;   /* 17 */
   --fs-base: 1.25rem;   /* 20px floor */
-  --fs-lead: 1.3125rem; /* 21 */
-  --fs-lg: 1.375rem;    /* 22 */
-  --fs-h3: 1.5rem;      /* 24 */
-  --fs-h2: 1.875rem;    /* 30 */
-  --fs-h1: 2.25rem;     /* 36 */
-  --lh-body: 1.65;
+  --fs-lead: 1.375rem;  /* 22 */
+  --fs-lg: 1.5rem;      /* 24 */
+  --fs-h3: 1.625rem;    /* 26 */
+  --fs-h2: 2rem;        /* 32 */
+  --fs-h1: 2.375rem;    /* 38 */
+  --fs-display: 2.75rem;/* 44 */
+  --lh-body: 1.7;
   --tap: 64px;
+  --tap-sm: 56px;
+  --header-h: 72px;
+  --tabbar-h: 80px;
   --r-md: 16px;
   --r-lg: 24px;
   --line: rgba(14, 31, 27, 0.24);
   --line-strong: rgba(14, 31, 27, 0.42);
+  --line-control: rgba(14, 31, 27, 0.55);
 }
 :root.simple[data-theme="dark"] {
   --line: rgba(234, 242, 238, 0.28);
   --line-strong: rgba(234, 242, 238, 0.5);
+  --line-control: rgba(234, 242, 238, 0.5);
 }
 @media (prefers-color-scheme: dark) {
   :root.simple:not([data-theme="light"]) {
     --line: rgba(234, 242, 238, 0.28);
     --line-strong: rgba(234, 242, 238, 0.5);
+    --line-control: rgba(234, 242, 238, 0.5);
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --shell: var(--shell-wide);
+    --tabbar-h: 64px;
   }
 }
 

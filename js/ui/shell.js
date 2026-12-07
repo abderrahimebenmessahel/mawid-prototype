@@ -168,7 +168,11 @@
           "aria-label": t("demo.open"),
           onclick: openDemo,
         },
-        [h("span", { class: "dot-live", "aria-hidden": "true" }), t("common.demo"), h("span", { html: icons.svg("grid", { size: 16 }) })]
+        [
+          h("span", { class: "dot-live", "aria-hidden": "true" }),
+          h("span", { class: "demo-bar__label" }, t("common.demo")),
+          h("span", { html: icons.svg("grid", { size: 16 }) }),
+        ]
       )
     );
   }
@@ -503,6 +507,13 @@
 
     document.addEventListener("mawid:lang", function () {
       refresh();
+    });
+
+    Mawid.store.subscribe(function (state, patch) {
+      if (patch && patch.appointments) renderTabbar();
+      if (patch && typeof patch.simple === "boolean") {
+        document.documentElement.classList.toggle("simple", patch.simple);
+      }
     });
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
       if ((Mawid.store.get().theme || "system") === "system") applyTheme("system");

@@ -16,7 +16,9 @@
 
   function pageHead(opts) {
     const options = opts || {};
-    const head = h("div", { class: "page-head" });
+    const head = h("header", {
+      class: "page-head" + (options.compact ? " page-head--compact" : ""),
+    });
     if (options.back) {
       head.appendChild(
         h("a", {
@@ -64,10 +66,17 @@
 
   function notice(opts) {
     const options = opts || {};
-    const node = h("div", { class: "notice" + (options.tone ? " notice--" + options.tone : ""), role: options.role || null });
-    if (options.icon) node.appendChild(h("span", { html: icons.svg(options.icon, { size: 20 }) }));
-    const body = h("div", {});
-    if (options.title) body.appendChild(h("strong", {}, options.title + (options.body ? " — " : "")));
+    const node = h("div", {
+      class: "notice" + (options.tone ? " notice--" + options.tone : ""),
+      role: options.role || null,
+    });
+    if (options.icon) {
+      node.appendChild(h("span", { class: "notice__icon", html: icons.svg(options.icon, { size: 20 }) }));
+    }
+    const body = h("div", { class: "notice__body" });
+    if (options.title) {
+      body.appendChild(h("strong", { class: "notice__title" }, options.title + (options.body ? " — " : "")));
+    }
     if (options.body) body.appendChild(h("span", {}, options.body));
     if (options.html) body.appendChild(h("span", { html: options.html }));
     node.appendChild(body);
@@ -76,7 +85,7 @@
 
   function empty(opts) {
     const options = opts || {};
-    const node = h("div", { class: "empty" }, [
+    const node = h("div", { class: "empty" + (options.compact ? " empty--compact" : "") }, [
       h("span", { class: "empty__art", html: icons.svg(options.icon || "calendar", { size: 34 }) }),
       h("h3", {}, options.title || ""),
       options.body ? h("p", {}, options.body) : null,
@@ -106,34 +115,32 @@
   function serviceChoice(service, opts) {
     const options = opts || {};
     const name = t("service.names." + service.id);
-    const node = h(
-      options.variant === "grid" ? "button" : "button",
-      {
-        class:
-          "choice" +
-          (options.variant === "compact" ? " choice--compact" : "") +
-          (options.variant === "grid" ? " choice--grid" : "") +
-          (options.selected ? " is-selected" : "") +
-          (options.disabled ? " is-disabled" : ""),
-        type: "button",
-        "aria-pressed": options.selected ? "true" : "false",
-        disabled: options.disabled ? true : null,
-        onclick: options.onSelect || null,
-      },
-      [
-        h("span", { class: "choice__media", html: icons.svg(service.icon, { size: 22 }) }),
-        h("span", { class: "choice__body" }, [
-          h("span", { class: "choice__title" }, name),
-          h("span", { class: "choice__meta" }, t("service.desc." + service.id)),
-        ]),
-        h("span", { class: "choice__trail" }, [
-          h("span", { class: "chip" }, t("service.duration", { n: service.duration })),
-          options.selected
-            ? h("span", { html: icons.svg("check-circle", { size: 20 }) })
-            : h("span", { html: icons.svg("chevron-right", { size: 18, className: "icon-dir" }) }),
-        ]),
-      ]
-    );
+    const node = h("button", {
+      class:
+        "choice" +
+        (options.variant === "compact" ? " choice--compact" : "") +
+        (options.variant === "grid" ? " choice--grid" : "") +
+        (options.selected ? " is-selected" : "") +
+        (options.disabled ? " is-disabled" : ""),
+      type: "button",
+      "aria-pressed": options.selected ? "true" : "false",
+      "aria-describedby": options.describedBy || null,
+      title: options.disabled && options.disabledReason ? options.disabledReason : null,
+      disabled: options.disabled ? true : null,
+      onclick: options.onSelect || null,
+    }, [
+      h("span", { class: "choice__media", html: icons.svg(service.icon, { size: 22 }) }),
+      h("span", { class: "choice__body" }, [
+        h("span", { class: "choice__title" }, name),
+        h("span", { class: "choice__meta" }, options.meta || t("service.desc." + service.id)),
+      ]),
+      h("span", { class: "choice__trail" }, [
+        h("span", { class: "chip" }, t("service.duration", { n: service.duration })),
+        options.selected
+          ? h("span", { html: icons.svg("check-circle", { size: 20 }) })
+          : h("span", { html: icons.svg("chevron-right", { size: 18, className: "icon-dir" }) }),
+      ]),
+    ]);
     return node;
   }
 
@@ -141,32 +148,33 @@
     const options = opts || {};
     const name = Mawid.i18n.branch(branch.id, "name");
     const address = Mawid.i18n.branch(branch.id, "address");
-    const load = Mawid.scheduling.branchLoad(branch.id);
-    const node = h(
-      "button",
-      {
-        class: "choice branch-choice" + (options.selected ? " is-selected" : ""),
-        type: "button",
-        "aria-pressed": options.selected ? "true" : "false",
-        onclick: options.onSelect || null,
-      },
-      [
-        h("span", { class: "choice__media", html: icons.svg("pin", { size: 22 }) }),
-        h("span", { class: "choice__body" }, [
-          h("span", { class: "choice__title" }, name),
-          h("span", { class: "choice__meta" }, address),
-          h("span", { class: "branch-choice__meta" }, [
-            h("span", { class: "chip chip--outline" }, t("branch.distance", { km: util.formatNumber(branch.distanceKm, Mawid.i18n.lang) })),
-            loadChip(load),
-          ]),
+    const load = options.load || Mawid.scheduling.branchLoad(branch.id);
+    const node = h("button", {
+      class:
+        "choice branch-choice" +
+        (options.selected ? " is-selected" : "") +
+        (options.disabled ? " is-disabled" : ""),
+      type: "button",
+      "aria-pressed": options.selected ? "true" : "false",
+      "aria-describedby": options.describedBy || null,
+      disabled: options.disabled ? true : null,
+      onclick: options.onSelect || null,
+    }, [
+      h("span", { class: "choice__media", html: icons.svg("pin", { size: 22 }) }),
+      h("span", { class: "choice__body" }, [
+        h("span", { class: "choice__title" }, name),
+        h("span", { class: "choice__meta" }, address),
+        h("span", { class: "branch-choice__meta" }, [
+          h("span", { class: "chip chip--outline" }, t("branch.distance", { km: util.formatNumber(branch.distanceKm, Mawid.i18n.lang) })),
+          loadChip(load),
         ]),
-        h("span", { class: "choice__trail" }, [
-          options.selected
-            ? h("span", { html: icons.svg("check-circle", { size: 20 }) })
-            : h("span", { html: icons.svg("chevron-right", { size: 18, className: "icon-dir" }) }),
-        ]),
-      ]
-    );
+      ]),
+      h("span", { class: "choice__trail" }, [
+        options.selected
+          ? h("span", { html: icons.svg("check-circle", { size: 20 }) })
+          : h("span", { html: icons.svg("chevron-right", { size: 18, className: "icon-dir" }) }),
+      ]),
+    ]);
     return node;
   }
 
@@ -176,12 +184,17 @@
 
   function dayStrip(opts) {
     const options = opts || {};
+    const days = options.days || [];
     const wrap = h("div", { class: "day-strip", role: "group", "aria-label": t("booking.dateLabel") });
     const scroller = h("div", { class: "day-strip__scroll" });
-    options.days.forEach(function (iso) {
+    days.forEach(function (iso) {
       const info = dayInfoFor(iso);
       const selected = options.selected === iso;
       const isToday = iso === util.todayISO();
+      const labelParts = [util.longDate(iso, Mawid.i18n.lang)];
+      if (isToday) labelParts.push(t("common.today"));
+      if (info.closed) labelParts.push(t(info.closedKey));
+      if (info.holiday) labelParts.push(t(info.holiday.nameKey));
       const btn = h(
         "button",
         {
@@ -193,10 +206,9 @@
           type: "button",
           disabled: info.closed,
           "aria-pressed": selected ? "true" : "false",
-          "aria-label":
-            util.longDate(iso, Mawid.i18n.lang) +
-            (info.closed ? " — " + t(info.closedKey) : "") +
-            (info.holiday ? " — " + t(info.holiday.nameKey) : ""),
+          "aria-label": labelParts.join(" — "),
+          title: info.closed ? t(info.closedKey) : null,
+          "data-iso": iso,
           onclick: function () {
             if (options.onSelect) options.onSelect(iso);
           },
@@ -205,7 +217,7 @@
           h("span", { class: "day__weekday" }, util.weekdayShort(iso, Mawid.i18n.lang)),
           h("span", { class: "day__num num" }, String(util.fromISO(iso).getDate())),
           h("span", { class: "day__month" }, util.monthShort(iso, Mawid.i18n.lang)),
-          h("span", { class: "day__flag", "aria-hidden": "true" }, isToday ? t("common.today") : info.holiday ? t("common.closedShort") : info.closed ? t("common.closedShort") : ""),
+          h("span", { class: "day__flag", "aria-hidden": "true" }, isToday ? t("common.today") : info.holiday ? t("booking.closedShort") : info.closed ? t("booking.closedShort") : ""),
         ]
       );
       scroller.appendChild(btn);
@@ -221,18 +233,23 @@
 
   function slotGrid(opts) {
     const options = opts || {};
+    const slots = options.slots || [];
     const wrap = h("div", { class: "slot-wrap" });
+    const baseId = util.uid("slots");
     const groups = [
       { key: "morning", label: t("slot.morning"), test: function (slot) { return util.minutesFromTime(slot.time) < 12 * 60; } },
       { key: "afternoon", label: t("slot.afternoon"), test: function (slot) { return util.minutesFromTime(slot.time) >= 12 * 60; } },
     ];
 
     groups.forEach(function (group) {
-      const slots = options.slots.filter(group.test);
-      if (!slots.length) return;
-      const section = h("div", { class: "slot-group" }, [h("h3", { class: "slot-group__title" }, group.label)]);
+      const groupSlots = slots.filter(group.test);
+      if (!groupSlots.length) return;
+      const titleId = baseId + "-" + group.key;
+      const section = h("div", { class: "slot-group", role: "group", "aria-labelledby": titleId }, [
+        h("h3", { class: "slot-group__title", id: titleId }, group.label),
+      ]);
       const grid = h("div", { class: "slot-grid" });
-      slots.forEach(function (slot) {
+      groupSlots.forEach(function (slot) {
         const disabled = slot.status !== "open";
         const selected = options.selected === slot.time;
         const reason = slot.reason ? t(slot.reason) : "";
@@ -245,8 +262,9 @@
               disabled: disabled,
               "aria-pressed": selected ? "true" : "false",
               "aria-label":
-                slot.time + " — " + (disabled ? reason : t("a11y.slotAvailable")),
-              title: disabled ? reason : null,
+                slot.time + " — " + (disabled ? reason || t("booking.slotFull") : t("a11y.slotAvailable")),
+              title: disabled ? reason || t("booking.slotFull") : null,
+              "data-time": slot.time,
               onclick: function () {
                 if (options.onSelect) options.onSelect(slot.time);
               },
@@ -264,26 +282,32 @@
       wrap.appendChild(section);
     });
 
-    if (!options.slots.length) {
+    if (!slots.length) {
       wrap.appendChild(
         empty({
           icon: "clock",
-          title: t("booking.noSlots"),
-          body: t("booking.noSlotsHint"),
+          title: options.emptyTitle || t("booking.noSlots"),
+          body: options.emptyBody || t("booking.noSlotsHint"),
         })
       );
     }
     return wrap;
   }
 
-  function summary(rows) {
-    const wrap = h("div", { class: "kv-list" });
-    rows.forEach(function (row) {
+  function summary(rows, opts) {
+    const options = opts || {};
+    const list = rows || [];
+    const wrap = h("div", {
+      class: "kv-list" + (options.className ? " " + options.className : ""),
+      role: "group",
+      "aria-label": options.label || null,
+    });
+    list.forEach(function (row) {
       if (!row) return;
       wrap.appendChild(
-        h("div", { class: "kv" }, [
+        h("div", { class: "kv" + (row.className ? " " + row.className : "") }, [
           h("span", { class: "kv__key" }, row.key),
-          h("span", { class: "kv__value" }, row.value),
+          h("span", { class: "kv__value" }, valueNode(row.value)),
         ])
       );
     });
@@ -318,6 +342,20 @@
 
   const PRIORITIES = ["senior", "disability", "pregnant"];
 
+  /* Arabic-script detection: a value with no Arabic but digits and neutral
+     separators (phone numbers, time ranges, codes) must stay LTR even when the
+     page is RTL, otherwise bidi reorders the groups. */
+  const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/;
+
+  function plainNumeric(value) {
+    return typeof value === "string" && /[0-9]/.test(value) && !ARABIC_SCRIPT.test(value);
+  }
+
+  function valueNode(value) {
+    if (plainNumeric(value)) return h("span", { class: "ltr-nums" }, value);
+    return value;
+  }
+
   function priorityOptions(selected, onSelect) {
     const wrap = h("div", { class: "priority-grid", role: "group", "aria-label": t("booking.priorityTitle") });
     PRIORITIES.forEach(function (key) {
@@ -329,8 +367,9 @@
             class: "priority-option" + (selected === key ? " is-selected" : ""),
             type: "button",
             "aria-pressed": selected === key ? "true" : "false",
+            "data-priority": key,
             onclick: function () {
-              onSelect(selected === key ? null : key);
+              if (onSelect) onSelect(selected === key ? null : key);
             },
           },
           [
@@ -341,6 +380,100 @@
       );
     });
     return wrap;
+  }
+
+  /** A responsive service picker built from the shared choice row. */
+  function serviceGrid(services, opts) {
+    const options = opts || {};
+    const wrap = h("div", {
+      class: "service-grid",
+      role: "group",
+      "aria-label": options.label || t("service.eyebrow"),
+    });
+    (services || []).forEach(function (service) {
+      let disabled = false;
+      if (Array.isArray(options.disabled)) disabled = options.disabled.indexOf(service.id) > -1;
+      else if (typeof options.disabled === "function") disabled = !!options.disabled(service);
+      wrap.appendChild(
+        serviceChoice(service, {
+          variant: "grid",
+          selected: options.selected === service.id,
+          disabled: disabled,
+          disabledReason: options.disabledReason || null,
+          meta: options.meta ? options.meta(service) : null,
+          onSelect: options.onSelect
+            ? function () {
+                options.onSelect(service.id);
+              }
+            : null,
+        })
+      );
+    });
+    return wrap;
+  }
+
+  /** Icon + label + value row. Anchor when href is set, button when onClick is. */
+  function infoRow(opts) {
+    const options = opts || {};
+    const interactive = !!(options.href || options.onClick);
+    const tag = options.href ? "a" : options.onClick ? "button" : "div";
+    const node = h(tag, {
+      class: "info-row" + (interactive ? " info-row--link" : "") + (options.className ? " " + options.className : ""),
+      href: options.href || null,
+      type: !options.href && options.onClick ? "button" : null,
+      onclick: options.onClick || null,
+    });
+    if (options.icon) {
+      node.appendChild(h("span", { class: "info-row__icon", html: icons.svg(options.icon, { size: 20 }) }));
+    }
+    node.appendChild(
+      h("span", { class: "info-row__body" }, [
+        options.label ? h("span", { class: "info-row__label" }, options.label) : null,
+        h("span", { class: "info-row__value" }, options.value === undefined || options.value === null ? "" : valueNode(options.value)),
+      ])
+    );
+    if (options.trail) {
+      node.appendChild(h("span", { class: "info-row__trail" }, options.trail));
+    } else if (interactive) {
+      node.appendChild(
+        h("span", { class: "info-row__trail", html: icons.svg("chevron-right", { size: 18, className: "icon-dir" }) })
+      );
+    }
+    return node;
+  }
+
+  /** Compact metric card for the branch dashboard and next-appointment summaries. */
+  function kpi(opts) {
+    const options = opts || {};
+    const card = h("div", {
+      class: "kpi card card--tight" + (options.className ? " " + options.className : ""),
+      role: "group",
+      "aria-label": options.label || null,
+    });
+    card.appendChild(
+      h("div", { class: "kpi__head" }, [
+        h("span", { class: "kpi__label" }, options.label || ""),
+        options.icon ? h("span", { class: "kpi__icon", html: icons.svg(options.icon, { size: 18 }) }) : null,
+      ])
+    );
+    const value = h("div", { class: "kpi__value num" }, valueNode(String(options.value === undefined || options.value === null ? "" : options.value)));
+    if (options.live) value.setAttribute("aria-live", "polite");
+    card.appendChild(value);
+    if (options.meta || options.delta) {
+      const meta = h("div", { class: "kpi__meta" });
+      if (options.delta) {
+        const tone = options.deltaTone === "warn" || options.deltaTone === "danger" ? options.deltaTone : "ok";
+        meta.appendChild(
+          h("span", { class: "kpi__delta kpi__delta--" + tone }, [
+            h("span", { html: icons.svg(options.deltaDown ? "chevron-down" : "chevron-up", { size: 14 }) }),
+            h("span", { class: "ltr-nums" }, String(options.delta)),
+          ])
+        );
+      }
+      if (options.meta) meta.appendChild(h("span", {}, options.meta));
+      card.appendChild(meta);
+    }
+    return card;
   }
 
   function daysFrom(startIso, count) {
@@ -383,6 +516,9 @@
     statusPill,
     qrBlock,
     priorityOptions,
+    serviceGrid,
+    infoRow,
+    kpi,
     daysFrom,
     dayInfoFor,
     sectionHead,
